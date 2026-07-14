@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Echeveria watering reminder</string>
+    <string name="watering_settings_title">Watering interval</string>
+    <string name="watering_settings_subtitle">How often should the widget count down?</string>
+    <string name="save">Save</string>
+    <string name="current_setting_format">Currently: %1$d days</string>
+    <string name="interval_saved">Watering interval updated</string>
+    <string name="interval_invalid">Please enter a number greater than 0</string>
+    <string-array name="interval_units">
+        <item>Days</item>
+        <item>Weeks</item>
+    </string-array>
 </resources>

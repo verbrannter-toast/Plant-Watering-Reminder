@@ -30,6 +30,24 @@ import androidx.core.content.res.ResourcesCompat
 private const val ACTION_WATER_NOW = "com.example.echerveriareminder.ACTION_WATER_NOW"
 
 class WaterWidget : AppWidgetProvider() {
+
+    companion object {
+        // Call this after changing settings (e.g. the watering interval) so the
+        // widget reflects the change immediately instead of waiting for the next update.
+        fun requestUpdate(context: Context) {
+            val appWidgetManager = AppWidgetManager.getInstance(context)
+            val thisWidget = ComponentName(context, WaterWidget::class.java)
+            val ids = appWidgetManager.getAppWidgetIds(thisWidget)
+            if (ids.isNotEmpty()) {
+                val intent = Intent(context, WaterWidget::class.java).apply {
+                    action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+                    putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+                }
+                context.sendBroadcast(intent)
+            }
+        }
+    }
+
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         for (widgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_layout)
@@ -41,7 +59,8 @@ class WaterWidget : AppWidgetProvider() {
 
             val now = System.currentTimeMillis()
 
-            val maxInterval = 21 * 24 * 60 * 60 * 1000L
+            val intervalDays = WateringPrefs.getIntervalDays(context)
+            val maxInterval = intervalDays * 24 * 60 * 60 * 1000L
             val elapsed = (now - lastWatered).coerceAtLeast(0L).coerceAtMost(maxInterval)
 
             val progressPercent = 100 - (elapsed.toDouble() / maxInterval * 100).toInt()

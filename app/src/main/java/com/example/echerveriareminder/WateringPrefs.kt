@@ -37,4 +37,19 @@ object WateringPrefs {
         prefs.edit().putInt(KEY_TAP_COUNT, count).apply()
     }
 
+    // Configurable watering interval (in days)
+
+    private const val KEY_INTERVAL_DAYS = "interval_days"
+    private const val DEFAULT_INTERVAL_DAYS = 21 // hardcoded default value
+
+    fun getIntervalDays(context: Context): Int {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getInt(KEY_INTERVAL_DAYS, DEFAULT_INTERVAL_DAYS)
+    }
+
+    fun saveIntervalDays(context: Context, days: Int) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putInt(KEY_INTERVAL_DAYS, days).apply()
+    }
+
 }
